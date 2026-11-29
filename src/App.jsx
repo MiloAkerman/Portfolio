@@ -10,12 +10,14 @@ import { projects } from "./data/projects.js";
 import { about } from "./data/about.js";
 import { blogPosts } from "./data/blog.js";
 import ditherImage from "./assets/images/fulldither.png";
-import businessCard from "./assets/images/contact/business.png"
+import stashDitherImage from "./assets/images/stashdither.png";
+import businessCard from "./assets/images/contact/business.png";
 
 const pages = ["About", "Projects", "Blog", "Contact"];
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 function navigate(page) {
-  const path = page === "Home" ? "/" : `/${page.toLowerCase()}`;
+  const path = page === "Home" ? `${basePath}/` : `${basePath}/${page.toLowerCase()}`;
   history.pushState({}, "", path);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
@@ -797,7 +799,7 @@ function Home() {
         </nav>
       </header>
           <div style={{position: "absolute", opacity: "20%"}}>
-            <FadeImage className="home-decorimg" src="src/assets/images/stashdither.png" alt="" aria-hidden="true" />
+          <FadeImage className="home-decorimg" src={stashDitherImage} alt="" aria-hidden="true" />
           </div>
       <div className="wire-layer" ref={canvas}>
         <svg
@@ -937,7 +939,10 @@ function App() {
     addEventListener("popstate", update);
     return () => removeEventListener("popstate", update);
   }, []);
-  const blogArticleMatch = path.match(/^\/blog\/([^/]+)\/?$/);
+  const relativePath = path.startsWith(basePath)
+    ? path.slice(basePath.length)
+    : path;
+  const blogArticleMatch = relativePath.match(/^\/blog\/([^/]+)\/?$/);
   const blogArticle = blogArticleMatch
     ? blogPosts.find((post) => post.slug === blogArticleMatch[1])
     : null;
@@ -945,7 +950,7 @@ function App() {
     return <InnerPageLayout page="Blog" plain><BlogArticlePage post={blogArticle} /></InnerPageLayout>;
   }
   const page =
-    pages.find((item) => `/${item.toLowerCase()}` === path) || "Home";
+    pages.find((item) => `/${item.toLowerCase()}` === relativePath) || "Home";
   if (page === "Home") return <Home />;
   const pageContent = {
     About: <AboutPage />,

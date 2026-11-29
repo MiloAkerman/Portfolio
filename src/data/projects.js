@@ -1,9 +1,20 @@
+const imageModules = import.meta.glob("../assets/images/**/*", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+function resolveAsset(path) {
+  if (!path?.startsWith("src/")) return path;
+  return imageModules[`../${path.slice(4)}`] || path;
+}
+
 // Replace these starter entries with your own project details and links.
 // `images` uses { id, src, alt }, while `videos` and `links` use { url, label }.
 // `imageLayout` is optional: use image ids (or indexes) grouped into explicit rows.
 // `stickers` is optional: [{ src, size, top, right }] where top/right are percentages.
 // `current` is optional; `background` is an optional CSS color for the card fill.
-export const projects = [
+const projectData = [
   {
     id: "afmi",
     title: "AFMI 1.0 (Adaptive Fine Motor Interface)",
@@ -194,4 +205,16 @@ export const projects = [
     accent: "peach",
   },
 ];
+
+export const projects = projectData.map((project) => ({
+  ...project,
+  images: project.images?.map((image) => ({
+    ...image,
+    src: resolveAsset(image.src),
+  })),
+  stickers: project.stickers?.map((sticker) => ({
+    ...sticker,
+    src: resolveAsset(sticker.src),
+  })),
+}));
 
