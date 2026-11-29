@@ -501,11 +501,12 @@ function ContactPage() {
                   </span>
                 ))}
               </a>
-              <p>Hey! If you like building, or think I would be a good fit for your project, feel free to reach out!</p>
+              <p className="contact-card__message">Hey! If you like building, or think I would be a good fit for your project, feel free to reach out!</p>
             </div>
           </div>
         </div>
       </section>
+      <p className="contact-card-message">Hey! If you like building, or think I would be a good fit for your project, feel free to reach out!</p>
       <SocialLinks links={about.links} />
     </div>
   );

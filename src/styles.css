@@ -496,7 +496,7 @@ button.menu-component.draggable {
   max-width: 42vw;
 }
 .wire-layer {
-  touch-action: none;
+  touch-action: pan-y;
 }
 .title-component {
   width: 40%;
@@ -944,6 +944,7 @@ button.menu-component.draggable {
   color: #ffffc1;
 }
 .contact-page .social-links-component { margin: 2.5rem 0 0; }
+.contact-card-message { display: none; }
 
 .project-action-links {
   display: flex;
@@ -1097,7 +1098,7 @@ button.menu-component.draggable {
 }
 .contact-card__content a {
   display: inline-flex;
-  font-size: larger;
+  font-size: 1rem;
   color: var(--color-cyan-900);
   font-family: var(--font-mono);
   font-weight: bold;
@@ -1115,6 +1116,7 @@ button.menu-component.draggable {
   font-weight: bold;
   margin-top: 1rem
 }
+.contact-card__message { display: block; }
 .contact-card__ornament {
   border-bottom: 1px solid #006464;
   height: 40%;
@@ -1222,10 +1224,20 @@ button.menu-component.draggable {
   .contact-page { min-height: 360px; perspective: none; }
   .contact-card {
     animation: none;
-    min-height: 300px;
+    aspect-ratio: 7/4;
     transform: rotate(-2deg);
     width: 100%;
   }
+  .contact-card-message {
+    display: block;
+    color: black;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 2rem 0 0;
+  }
+  .contact-card__message { display: none; }
   body { overflow-y: scroll; }
 }
 
