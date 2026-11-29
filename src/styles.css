@@ -1228,6 +1228,9 @@ button.menu-component.draggable {
     transform: rotate(-2deg);
     width: 100%;
   }
+  .contact-card a {
+    font-size: 3vw;
+  }
   .contact-card-message {
     display: block;
     color: black;
@@ -1238,7 +1241,10 @@ button.menu-component.draggable {
     margin: 2rem 0 0;
   }
   .contact-card__message { display: none; }
-  body { overflow-y: scroll; }
+  body {
+    overflow-y: scroll;
+  }
+  .wire-layer { padding-bottom: calc(50px); }
 }
 
 
