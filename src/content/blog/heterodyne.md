@@ -1,6 +1,6 @@
 ---
 title: Heterodyne (or, Why Analog?)
-date: 11/29/2026
+date: 2026-11-29
 description: The most important thing I've learned about computers is that you can't trust them with everything. Let's talk about electric instruments.
 image: ../../assets/images/blog/theremin.jpg
 imageAlt: Leon Theremin playing his instrument (the theremin)
