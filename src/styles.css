@@ -684,7 +684,7 @@ button.menu-component.draggable {
   .home-schematic {
     height: auto !important;
     min-height: 100svh;
-    overflow-y: auto;
+    overflow: visible;
     overflow-x: hidden;
     padding: 72px 6% 32px;
   }
@@ -1242,7 +1242,8 @@ button.menu-component.draggable {
   }
   .contact-card__message { display: none; }
   body {
-    overflow-y: scroll;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   .wire-layer { padding-bottom: calc(50px); }
 }
